@@ -14,7 +14,12 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('Ruang untuk')
+            ->assertSee('Struktur kepengurusan.')
+            ->assertSee('Program kerja.')
+            ->assertSee('Berita terbaru.')
+            ->assertSee('Kanal aspirasi HMPSSI sedang disiapkan.');
     }
 
     public function test_the_admin_login_page_is_available(): void
