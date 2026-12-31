@@ -13,6 +13,10 @@ Repository ini dibuat untuk mencatat rencana dan progres pengembangan project we
 
 </div>
 
+## Project Januari-Maret: Website HMPSSI
+
+Aplikasi Laravel untuk pusat informasi dan aspirasi HMPSSI ada di folder [`website-hmpssi`](./website-hmpssi/). Lihat README di dalam folder tersebut untuk setup lokal.
+
 ## Rencana
 
 | Periode | Project | Tujuan |
