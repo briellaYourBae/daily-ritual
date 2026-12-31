@@ -1,0 +1,4 @@
+.level{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;position:relative;padding-bottom:2rem}
+.level::after{content:"";position:absolute;bottom:0;left:50%;height:2rem;border-left:2px solid var(--olive)}
+.person{width:220px;text-align:center;border-top:4px solid var(--accent)}
+.avatar{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--tint);font-weight:700;margin-bottom:.6rem}

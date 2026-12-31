@@ -1,0 +1,11 @@
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);color:var(--primary)}
+.dash{background:linear-gradient(140deg,var(--primary),var(--teal));color:#fff;border-bottom:6px solid var(--accent)}
+.dash .badge{color:var(--text)}
+.dash .photo{border:1px dashed #fff8}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin:.8rem 0;text-align:center}
+.nums b,.stat b{display:block;font:700 2rem Poppins,sans-serif}
+.nums b{color:var(--accent-light)}
+.stat{text-align:center}
+.stat b{color:var(--olive)}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}

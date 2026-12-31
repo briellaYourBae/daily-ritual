@@ -1,0 +1,5 @@
+form{max-width:600px;margin-top:1.5rem}
+label{display:block;font-weight:600;margin-bottom:1rem}
+input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.65rem;border:1px solid var(--border);border-radius:8px;font:inherit}
+#notif{margin-top:1rem;font-weight:600;color:var(--teal)}
+#notif.error{color:#a32020}

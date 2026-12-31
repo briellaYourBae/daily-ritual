@@ -1,0 +1,6 @@
+.filter{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 1.5rem}
+.filter select{padding:.5rem;border:1px solid var(--border);border-radius:8px;font:inherit}
+.proker[hidden]{display:none}
+.proker h3{margin-top:.8rem}
+.s1{background:var(--accent-light)}
+.s2{background:var(--teal);color:#fff}
