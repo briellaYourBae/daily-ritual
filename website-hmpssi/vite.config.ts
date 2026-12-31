@@ -1,21 +1,11 @@
 import { resolve } from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
-const projectRoot = resolve(import.meta.dirname);
-
 export default defineConfig({
+    plugins: [tailwindcss()],
     build: {
-        outDir: resolve(process.cwd(), 'dist'),
+        outDir: resolve(import.meta.dirname, 'dist'),
         emptyOutDir: true,
-        rollupOptions: {
-            input: {
-                home: resolve(projectRoot, 'index.html'),
-                struktur: resolve(projectRoot, 'struktur.html'),
-                rkt: resolve(projectRoot, 'rkt.html'),
-                capaian: resolve(projectRoot, 'capaian.html'),
-                buletin: resolve(projectRoot, 'buletin.html'),
-                masukan: resolve(projectRoot, 'masukan.html'),
-            },
-        },
     },
 });

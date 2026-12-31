@@ -1,5 +1,13 @@
+export type PageId =
+    | 'home'
+    | 'organization-structure'
+    | 'work-plan'
+    | 'achievements'
+    | 'bulletin'
+    | 'feedback';
+
 interface NavigationItem {
-    href: string;
+    id: PageId;
     label: string;
 }
 
@@ -12,111 +20,65 @@ const organization = {
 };
 
 const navigationItems: NavigationItem[] = [
-    { href: 'index.html', label: 'Beranda' },
-    { href: 'struktur.html', label: 'Struktur Organisasi' },
-    { href: 'rkt.html', label: 'Rencana Kerja Tahunan' },
-    { href: 'capaian.html', label: 'Capaian Hasil Kerja' },
-    { href: 'buletin.html', label: 'Buletin' },
-    { href: 'masukan.html', label: 'Masukan dan Saran' },
+    { id: 'home', label: 'Beranda' },
+    { id: 'organization-structure', label: 'Struktur Organisasi' },
+    { id: 'work-plan', label: 'Rencana Kerja Tahunan' },
+    { id: 'achievements', label: 'Capaian Hasil Kerja' },
+    { id: 'bulletin', label: 'Buletin' },
+    { id: 'feedback', label: 'Masukan dan Saran' },
 ];
 
-function createLogo(): HTMLSpanElement {
-    const logo = document.createElement('span');
-    logo.className = 'logo';
-    logo.textContent = 'SI';
-    return logo;
+export function renderSiteShell(currentPage: PageId, pageContent: string): string {
+    const navigation = navigationItems.map((item) => {
+        const activeAttributes = item.id === currentPage
+            ? ' class="active" aria-current="page"'
+            : '';
+        return `<a href="#/${item.id}"${activeAttributes}>${item.label}</a>`;
+    }).join('');
+
+    return `
+        <header>
+            <button class="icon" id="open" type="button" aria-label="Buka menu">☰</button>
+            <span class="logo">SI</span>
+            <strong>${organization.name}</strong>
+        </header>
+        <dialog id="sidebar" aria-label="Menu">
+            <button class="icon" id="close" type="button" aria-label="Tutup menu">✕</button>
+            <nav>${navigation}</nav>
+            <footer>
+                <strong>${organization.name}</strong><br>
+                ${organization.email}<br>
+                Instagram: ${organization.instagram}
+            </footer>
+        </dialog>
+        ${pageContent}
+        <footer>
+            <div class="grid">
+                <div>
+                    <span class="logo">SI</span>
+                    <h3>${organization.name}</h3>
+                    <p>© ${new Date().getFullYear()} ${organization.name}</p>
+                </div>
+                <div>
+                    <h3>Alamat dan kontak</h3>
+                    <p>${organization.address}<br>${organization.email}<br>Instagram: ${organization.instagram}</p>
+                </div>
+                <div>
+                    <h3>About</h3>
+                    <p>${organization.about}</p>
+                </div>
+            </div>
+        </footer>
+    `;
 }
 
-function createIconButton(id: string, label: string, text: string): HTMLButtonElement {
-    const button = document.createElement('button');
-    button.className = 'icon';
-    button.id = id;
-    button.type = 'button';
-    button.setAttribute('aria-label', label);
-    button.textContent = text;
-    return button;
-}
+export function initializeSiteShell(root: HTMLElement): void {
+    const sidebar = root.querySelector<HTMLDialogElement>('#sidebar');
+    const openButton = root.querySelector<HTMLButtonElement>('#open');
+    const closeButton = root.querySelector<HTMLButtonElement>('#close');
 
-function createSidebar(currentPage: string): HTMLDialogElement {
-    const sidebar = document.createElement('dialog');
-    sidebar.id = 'sidebar';
-    sidebar.setAttribute('aria-label', 'Menu');
-    sidebar.append(createIconButton('close', 'Tutup menu', '✕'));
-
-    const nav = document.createElement('nav');
-    for (const item of navigationItems) {
-        const link = document.createElement('a');
-        link.href = item.href;
-        link.textContent = item.label;
-
-        if (item.href === currentPage) {
-            link.className = 'active';
-            link.setAttribute('aria-current', 'page');
-        }
-
-        nav.append(link);
-    }
-    sidebar.append(nav);
-
-    const contact = document.createElement('footer');
-    const contactName = document.createElement('strong');
-    contactName.textContent = organization.name;
-    contact.append(contactName, document.createElement('br'));
-    contact.append(document.createTextNode(organization.email));
-    contact.append(document.createElement('br'));
-    contact.append(document.createTextNode(`Instagram: ${organization.instagram}`));
-    sidebar.append(contact);
-
-    return sidebar;
-}
-
-function createPageFooter(): HTMLElement {
-    const footer = document.createElement('footer');
-    const grid = document.createElement('div');
-    grid.className = 'grid';
-
-    const identity = document.createElement('div');
-    identity.append(createLogo());
-    const name = document.createElement('h3');
-    name.textContent = organization.name;
-    const copyright = document.createElement('p');
-    copyright.textContent = `© ${new Date().getFullYear()} ${organization.name}`;
-    identity.append(name, copyright);
-
-    const address = document.createElement('div');
-    const addressTitle = document.createElement('h3');
-    addressTitle.textContent = 'Alamat dan kontak';
-    const addressText = document.createElement('p');
-    addressText.append(document.createTextNode(organization.address), document.createElement('br'));
-    addressText.append(document.createTextNode(organization.email), document.createElement('br'));
-    addressText.append(document.createTextNode(`Instagram: ${organization.instagram}`));
-    address.append(addressTitle, addressText);
-
-    const about = document.createElement('div');
-    const aboutTitle = document.createElement('h3');
-    aboutTitle.textContent = 'About';
-    const aboutText = document.createElement('p');
-    aboutText.textContent = organization.about;
-    about.append(aboutTitle, aboutText);
-
-    grid.append(identity, address, about);
-    footer.append(grid);
-    return footer;
-}
-
-export function initializeSiteShell(): void {
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    const header = document.createElement('header');
-    const openButton = createIconButton('open', 'Buka menu', '☰');
-    const organizationName = document.createElement('strong');
-    organizationName.textContent = organization.name;
-    header.append(openButton, createLogo(), organizationName);
-
-    const sidebar = createSidebar(currentPage);
-    const closeButton = sidebar.querySelector<HTMLButtonElement>('#close');
-
-    if (!closeButton) {
-        throw new Error('Tombol tutup menu tidak ditemukan.');
+    if (!sidebar || !openButton || !closeButton) {
+        throw new Error('Elemen navigasi situs tidak lengkap.');
     }
 
     openButton.addEventListener('click', () => sidebar.showModal());
@@ -126,7 +88,4 @@ export function initializeSiteShell(): void {
             sidebar.close();
         }
     });
-
-    document.body.prepend(header, sidebar);
-    document.body.append(createPageFooter());
 }
