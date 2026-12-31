@@ -1,10 +1,9 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
-const projectRoot = resolve(process.cwd(), 'company-profile-organisasi');
+const projectRoot = resolve(import.meta.dirname);
 
 export default defineConfig({
-    root: projectRoot,
     build: {
         outDir: resolve(process.cwd(), 'dist'),
         emptyOutDir: true,

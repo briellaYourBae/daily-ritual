@@ -9,7 +9,8 @@
         "isolatedModules": true,
         "noEmit": true,
         "strict": true,
-        "skipLibCheck": true
+        "skipLibCheck": true,
+        "types": ["node", "vite/client"]
     },
-    "include": ["vite.config.ts", "company-profile-organisasi/js/**/*.ts"]
+    "include": ["vite.config.ts", "src/**/*.ts"]
 }
