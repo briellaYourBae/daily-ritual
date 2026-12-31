@@ -1,4 +1,6 @@
-# Daily Ritual
+<div align="center">
+
+# 𝗗𝗮𝗶𝗹𝘆 𝗥𝗶𝘁𝘂𝗮𝗹
 
 ![Status](https://img.shields.io/badge/status-dalam_perencanaan-2ea44f)
 ![Tahun](https://img.shields.io/badge/tahun-2027-2563eb)
@@ -8,6 +10,8 @@
 ![Testing](https://img.shields.io/badge/testing-Pest-f6a723)
 
 Repository ini dibuat untuk mencatat rencana dan progres pengembangan project web selama tahun 2027.
+
+</div>
 
 ## Rencana
 
