@@ -1,0 +1,27 @@
+name: Pengingat harian
+
+on:
+  schedule:
+    - cron: "0 13 * * *" # 20.00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat issue jika belum ada catatan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tanggal=$(TZ=Asia/Jakarta date +%F)
+          if [ ! -f "catatan/$tanggal.md" ]; then
+            gh issue create \
+              --title "Belum ada catatan $tanggal" \
+              --body 'Jalankan: ./catat.sh "progres hari ini"' \
+              --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
