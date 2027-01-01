@@ -8,4 +8,11 @@
 .nums b{color:var(--accent-light)}
 .stat{text-align:center}
 .stat b{color:var(--olive)}
+.bulletin-carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,32%);gap:1.25rem;overflow-x:auto;padding:.1rem .1rem 1rem;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.bulletin-card{scroll-snap-align:start}
+.bulletin-carousel:focus-visible{outline-offset:4px;border-radius:12px}
+.bulletin-carousel::-webkit-scrollbar{height:8px}
+.bulletin-carousel::-webkit-scrollbar-thumb{background:var(--olive);border-radius:99px}
+.bulletin-carousel::-webkit-scrollbar-track{background:var(--border);border-radius:99px}
+@media(max-width:780px){.bulletin-carousel{grid-auto-columns:minmax(82%,1fr)}}
 @media(max-width:780px){.hero{grid-template-columns:1fr}}

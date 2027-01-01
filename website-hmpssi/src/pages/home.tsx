@@ -1,4 +1,55 @@
+import { useEffect, useRef, useState } from 'react';
 import '../styles/home.css';
+
+function CountUp({ value }: { value: number }) {
+    const [count, setCount] = useState(0);
+    const numberRef = useRef<HTMLSpanElement>(null);
+
+    useEffect(() => {
+        const element = numberRef.current;
+        if (!element) return;
+
+        const startCounting = () => {
+            const startedAt = performance.now();
+            const duration = 1200;
+            let frame = 0;
+
+            const updateCount = (now: number) => {
+                const progress = Math.min((now - startedAt) / duration, 1);
+                setCount(Math.floor(value * progress));
+                if (progress < 1) frame = requestAnimationFrame(updateCount);
+            };
+
+            frame = requestAnimationFrame(updateCount);
+            return () => cancelAnimationFrame(frame);
+        };
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setCount(value);
+            return;
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            return startCounting();
+        }
+
+        let stopCounting: (() => void) | undefined;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                stopCounting = startCounting();
+                observer.disconnect();
+            }
+        }, { threshold: 0.25 });
+        observer.observe(element);
+
+        return () => {
+            observer.disconnect();
+            stopCounting?.();
+        };
+    }, [value]);
+
+    return <span ref={numberRef} aria-label={String(value)}>{count}</span>;
+}
 
 export function HomePage() {
     return (
@@ -13,7 +64,7 @@ export function HomePage() {
                 </div>
                 <aside className="card dash">
                     <h2>Dashboard Ringkas</h2>
-                    <div className="nums"><div><b>48</b>Anggota</div><div><b>4</b>Divisi</div><div><b>4</b>Proker</div></div>
+                    <div className="nums"><div><b><CountUp value={48} /></b>Anggota</div><div><b><CountUp value={4} /></b>Divisi</div><div><b><CountUp value={4} /></b>Proker</div></div>
                     <p><span className="badge">Teknologi</span> <span className="badge alt">Kaderisasi</span> <span className="badge">Pengabdian</span></p>
                     <div className="photo">Foto bersama</div>
                 </aside>
@@ -31,10 +82,10 @@ export function HomePage() {
             <section>
                 <h2 className="title">Ringkasan Informasi</h2>
                 <div className="grid">
-                    <div className="card stat"><b>4</b>Divisi</div>
-                    <div className="card stat"><b>4</b>Program kerja</div>
-                    <div className="card stat"><b>3</b>Kegiatan terlaksana</div>
-                    <div className="card stat"><b>3</b>Buletin terbit</div>
+                    <div className="card stat"><b><CountUp value={4} /></b>Divisi</div>
+                    <div className="card stat"><b><CountUp value={4} /></b>Program kerja</div>
+                    <div className="card stat"><b><CountUp value={3} /></b>Kegiatan terlaksana</div>
+                    <div className="card stat"><b><CountUp value={3} /></b>Buletin terbit</div>
                 </div>
             </section>
             <section>
@@ -48,10 +99,10 @@ export function HomePage() {
             </section>
             <section>
                 <h2 className="title">Buletin Terbaru</h2>
-                <div className="grid">
-                    <article className="card"><div className="photo" /><p><span className="badge">Pengumuman</span> <span className="badge alt">PSDM</span></p><small>10 Des 2026</small><h3>Pendaftaran anggota baru dibuka</h3><p>Mahasiswa angkatan baru dapat mendaftar.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
-                    <article className="card"><div className="photo" /><p><span className="badge">Kegiatan</span> <span className="badge alt">Akademik</span></p><small>28 Nov 2026</small><h3>Kelas web dasar bersama 40 peserta</h3><p>Peserta belajar HTML dan CSS dari nol.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
-                    <article className="card"><div className="photo" /><p><span className="badge">Artikel</span> <span className="badge alt">Kominfo</span></p><small>15 Nov 2026</small><h3>Merawat portofolio sejak semester awal</h3><p>Mulailah dari proyek kecil yang selesai.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
+                <div className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
+                    <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Pengumuman</span> <span className="badge alt">PSDM</span></p><small>10 Des 2026</small><h3>Pendaftaran anggota baru dibuka</h3><p>Mahasiswa angkatan baru dapat mendaftar.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
+                    <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Kegiatan</span> <span className="badge alt">Akademik</span></p><small>28 Nov 2026</small><h3>Kelas web dasar bersama 40 peserta</h3><p>Peserta belajar HTML dan CSS dari nol.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
+                    <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Artikel</span> <span className="badge alt">Kominfo</span></p><small>15 Nov 2026</small><h3>Merawat portofolio sejak semester awal</h3><p>Mulailah dari proyek kecil yang selesai.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
                 </div>
             </section>
         </main>
