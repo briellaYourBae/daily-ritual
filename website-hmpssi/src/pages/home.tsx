@@ -75,8 +75,58 @@ export function HomePage() {
         let startY = 0;
         let lastX = 0;
         let gestureAxis: 'horizontal' | 'vertical' | null = null;
+        let pointerStartX = 0;
+        let pointerStartScrollLeft = 0;
+        let isPointerDragging = false;
+        let didPointerDrag = false;
+        let suppressClick = false;
+        let restoreSnapTimeout: number | undefined;
+
+        const handlePointerDown = (event: PointerEvent) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0) return;
+            pointerStartX = event.clientX;
+            pointerStartScrollLeft = carousel.scrollLeft;
+            isPointerDragging = true;
+            didPointerDrag = false;
+        };
+
+        const handlePointerMove = (event: PointerEvent) => {
+            if (!isPointerDragging) return;
+            const deltaX = pointerStartX - event.clientX;
+            if (!didPointerDrag && Math.abs(deltaX) > 6) {
+                didPointerDrag = true;
+                carousel.classList.add('is-dragging');
+                carousel.setPointerCapture(event.pointerId);
+            }
+            if (didPointerDrag) {
+                carousel.scrollLeft = pointerStartScrollLeft + deltaX;
+                event.preventDefault();
+            }
+        };
+
+        const handlePointerUp = () => {
+            const wasDragged = isPointerDragging && didPointerDrag;
+            isPointerDragging = false;
+            didPointerDrag = false;
+            if (!wasDragged) return;
+            suppressClick = true;
+            window.setTimeout(() => {
+                suppressClick = false;
+            }, 0);
+            window.clearTimeout(restoreSnapTimeout);
+            restoreSnapTimeout = window.setTimeout(() => {
+                carousel.classList.remove('is-dragging');
+            }, 100);
+        };
+
+        const preventClickAfterDrag = (event: MouseEvent) => {
+            if (!suppressClick) return;
+            event.preventDefault();
+            event.stopPropagation();
+        };
 
         const handleTouchStart = (event: TouchEvent) => {
+            window.clearTimeout(restoreSnapTimeout);
             const touch = event.touches[0];
             startX = lastX = touch.clientX;
             startY = touch.clientY;
@@ -90,6 +140,7 @@ export function HomePage() {
                 const deltaY = touch.clientY - startY;
                 if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 8) return;
                 gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+                if (gestureAxis === 'horizontal') carousel.classList.add('is-dragging');
             }
 
             if (gestureAxis === 'horizontal') {
@@ -100,21 +151,51 @@ export function HomePage() {
         };
 
         const resetGesture = () => {
+            if (gestureAxis === 'horizontal') {
+                restoreSnapTimeout = window.setTimeout(() => {
+                    carousel.classList.remove('is-dragging');
+                }, 100);
+            }
             gestureAxis = null;
         };
 
+        carousel.addEventListener('pointerdown', handlePointerDown);
+        carousel.addEventListener('pointermove', handlePointerMove);
+        carousel.addEventListener('pointerup', handlePointerUp);
+        carousel.addEventListener('pointercancel', handlePointerUp);
+        carousel.addEventListener('click', preventClickAfterDrag, true);
         carousel.addEventListener('touchstart', handleTouchStart, { passive: true });
         carousel.addEventListener('touchmove', handleTouchMove, { passive: false });
         carousel.addEventListener('touchend', resetGesture);
         carousel.addEventListener('touchcancel', resetGesture);
 
         return () => {
+            carousel.removeEventListener('pointerdown', handlePointerDown);
+            carousel.removeEventListener('pointermove', handlePointerMove);
+            carousel.removeEventListener('pointerup', handlePointerUp);
+            carousel.removeEventListener('pointercancel', handlePointerUp);
+            carousel.removeEventListener('click', preventClickAfterDrag, true);
             carousel.removeEventListener('touchstart', handleTouchStart);
             carousel.removeEventListener('touchmove', handleTouchMove);
             carousel.removeEventListener('touchend', resetGesture);
             carousel.removeEventListener('touchcancel', resetGesture);
+            window.clearTimeout(restoreSnapTimeout);
         };
     }, []);
+
+    const scrollBulletins = (direction: -1 | 1) => {
+        const carousel = bulletinCarouselRef.current;
+        if (!carousel) return;
+        const card = carousel.querySelector<HTMLElement>('.bulletin-card');
+        const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+        const distance = (card?.getBoundingClientRect().width ?? carousel.clientWidth) + gap;
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        carousel.classList.add('is-dragging');
+        carousel.scrollLeft = Math.min(maxScroll, Math.max(0, carousel.scrollLeft + direction * distance));
+        window.setTimeout(() => {
+            carousel.classList.remove('is-dragging');
+        }, 120);
+    };
 
     return (
         <main className="wrap">
@@ -162,8 +243,14 @@ export function HomePage() {
                 </div>
             </section>
             <section>
-                <h2 className="title">Buletin Terbaru</h2>
-                <div ref={bulletinCarouselRef} className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
+                <div className="bulletin-heading">
+                    <h2 className="title">Buletin Terbaru</h2>
+                    <div className="bulletin-controls" aria-label="Kontrol buletin">
+                        <button type="button" aria-label="Buletin sebelumnya" aria-controls="latest-bulletins" onClick={() => scrollBulletins(-1)}>‹</button>
+                        <button type="button" aria-label="Buletin berikutnya" aria-controls="latest-bulletins" onClick={() => scrollBulletins(1)}>›</button>
+                    </div>
+                </div>
+                <div id="latest-bulletins" ref={bulletinCarouselRef} className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
                     {latestBulletins.map((bulletin) => (
                         <article className="card bulletin-card" key={bulletin.title}>
                             <div className="photo" />
