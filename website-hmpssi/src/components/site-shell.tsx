@@ -99,7 +99,7 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
                     </a>
                 ))}
             </nav>
-            <div key={currentPage ?? 'not-found'} ref={pageRef}>{children}</div>
+            <div className="page-content" key={currentPage ?? 'not-found'} ref={pageRef}>{children}</div>
             <footer>
                 <div className="grid">
                     <div>

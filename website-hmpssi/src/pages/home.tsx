@@ -115,22 +115,42 @@ export function HomePage() {
 
     return (
         <main className="wrap">
+            <aside className="development-notice" aria-label="Informasi pengembangan">
+                <strong>Dalam proses pengembangan</strong>
+                <span>Konten saat ini masih berupa data dummy dan dapat berubah.</span>
+            </aside>
             <section className="hero">
-                <div>
-                    <span className="badge">Periode 2026/2027</span>
-                    <h1>Tumbuh bersama,<br />berkarya lewat<br />sistem informasi.</h1>
-                    <p>Rumah bagi mahasiswa Sistem Informasi untuk belajar, berorganisasi, dan memberi dampak.</p>
-                    <a className="btn" href="#tentang">Kenali Organisasi</a>
-                    <a className="btn ghost" href="#/work-plan">Lihat Program Kerja</a>
+                <div className="hero-copy">
+                    <span className="hero-kicker"><span /> HMPS Sistem Informasi <span className="hero-period">Periode 2026/2027</span></span>
+                    <h1>Tumbuh bersama,<br /><span>berkarya lewat</span><br />sistem informasi.</h1>
+                    <p className="hero-description">Ruang bagi mahasiswa Sistem Informasi untuk belajar, berkolaborasi, dan memberi dampak nyata.</p>
+                    <div className="hero-actions">
+                        <a className="btn hero-primary" href="#tentang">Kenali Organisasi <span aria-hidden="true">→</span></a>
+                        <a className="btn ghost" href="#/work-plan">Jelajahi Program</a>
+                    </div>
+                    <div className="hero-proof">
+                        <span className="hero-proof-mark" aria-hidden="true">SI</span>
+                        <span><strong>Belajar bersama.</strong><br />Berkarya untuk sekitar.</span>
+                    </div>
                 </div>
                 <aside className="card dash">
-                    <h2>Dashboard Ringkas</h2>
+                    <div className="dash-heading">
+                        <div><span className="dash-overline">KOMUNITAS KITA</span><h2>Ruang untuk bertumbuh</h2></div>
+                        <span className="dash-status"><i />Aktif</span>
+                    </div>
+                    <div className="hero-art" aria-hidden="true">
+                        <span className="hero-orbit hero-orbit-one" />
+                        <span className="hero-orbit hero-orbit-two" />
+                        <span className="hero-spark hero-spark-one" />
+                        <span className="hero-spark hero-spark-two" />
+                        <span className="hero-monogram">SI</span>
+                        <span className="hero-art-label hero-art-label-one">Belajar</span>
+                        <span className="hero-art-label hero-art-label-two">Berkarya</span>
+                    </div>
                     <div className="nums"><div><b><CountUp value={48} /></b>Anggota</div><div><b><CountUp value={4} /></b>Divisi</div><div><b><CountUp value={4} /></b>Proker</div></div>
-                    <p><span className="badge">Teknologi</span> <span className="badge alt">Kaderisasi</span> <span className="badge">Pengabdian</span></p>
-                    <div className="photo">Foto bersama</div>
+                    <div className="dash-focus"><span>Fokus kami</span><span>Teknologi</span><span>Kaderisasi</span><span>Pengabdian</span></div>
                 </aside>
             </section>
-            <p className="muted"><strong>Catatan:</strong> Konten dan angka di halaman ini masih contoh. Ganti dengan data resmi HMPSSI sebelum dipublikasikan.</p>
             <section id="tentang">
                 <h2 className="title">Tentang Organisasi</h2>
                 <h3>HMPS Sistem Informasi</h3>
