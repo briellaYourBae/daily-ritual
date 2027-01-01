@@ -21,7 +21,14 @@ section{padding:2.5rem 0;scroll-margin-top:70px}
 .badge.alt{background:var(--teal);color:#fff}
 .photo{display:grid;place-items:center;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff;margin-bottom:.8rem}
 .detail-modal{margin:auto;width:min(560px,92vw);border:0;border-radius:14px;padding:1.5rem;border-top:6px solid var(--accent)}
-header{position:sticky;top:.75rem;z-index:5;width:calc(100% - 1.5rem);max-width:1060px;margin:.75rem auto 0;display:flex;gap:.8rem;align-items:center;padding:.65rem 1rem;background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:999px;box-shadow:0 8px 24px rgba(27,67,30,.12);backdrop-filter:blur(12px)}
+header{position:sticky;top:.75rem;z-index:5;width:calc(100% - 1.5rem);max-width:1180px;margin:.75rem auto 0;display:flex;gap:.8rem;align-items:center;padding:.65rem 1rem;background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:999px;box-shadow:0 8px 24px rgba(27,67,30,.12);backdrop-filter:blur(12px)}
+.header-brand{display:flex;gap:.65rem;align-items:center;min-width:max-content;color:var(--text);text-decoration:none}
+.header-brand strong{font-size:.92rem}
+.mobile-menu{display:none}
+.desktop-nav{display:flex;gap:.15rem;align-items:center;margin-left:auto;padding:.2rem;border-radius:999px;background:var(--bg)}
+.desktop-nav a{padding:.45rem .65rem;border-radius:999px;color:var(--muted);font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.desktop-nav a:hover{color:var(--primary);background:var(--card)}
+.desktop-nav a.active{background:var(--primary);color:#fff}
 .logo{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--accent-light);display:grid;place-items:center;font-weight:700}
 .icon{background:none;border:0;color:inherit;font-size:1.5rem;cursor:pointer}
 #sidebar{margin:0;height:100%;max-height:100%;width:min(300px,85vw);border:0;padding:1.25rem;background:var(--card);color:var(--text)}
@@ -34,4 +41,6 @@ dialog::backdrop{background:#000a}
 footer{background:var(--primary-dark);color:#fff;padding:2rem 1.25rem}
 footer .grid{max-width:1060px;margin:auto}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:980px){header{max-width:1060px}.header-brand{margin-right:auto}.header-brand strong{display:none}.mobile-menu{display:grid;place-items:center;width:36px;height:36px}.desktop-nav{display:none}}
+@media(min-width:981px){.header-brand strong{max-width:210px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}

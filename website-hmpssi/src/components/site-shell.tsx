@@ -36,11 +36,26 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
     return (
         <>
             <header>
-                <button className="icon" type="button" aria-label="Buka menu" onClick={() => sidebarRef.current?.showModal()}>☰</button>
-                <span className="logo">SI</span>
-                <strong>{organization.name}</strong>
+                <button className="icon mobile-menu" type="button" aria-label="Buka menu" onClick={() => sidebarRef.current?.showModal()}>☰</button>
+                <a className="header-brand" href="#/home" aria-label="Kembali ke Beranda">
+                    <span className="logo">SI</span>
+                    <strong>{organization.name}</strong>
+                </a>
+                <nav className="desktop-nav" aria-label="Navigasi utama">
+                    {navigationItems.map((item) => (
+                        <a
+                            key={item.id}
+                            href={`#/${item.id}`}
+                            className={item.id === currentPage ? 'active' : undefined}
+                            aria-current={item.id === currentPage ? 'page' : undefined}
+                        >
+                            {item.label}
+                        </a>
+                    ))}
+                </nav>
             </header>
             <dialog
+                id="sidebar"
                 ref={sidebarRef}
                 aria-label="Menu"
                 onClick={(event) => {
