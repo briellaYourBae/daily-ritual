@@ -17,6 +17,8 @@ Repository ini dibuat untuk mencatat rencana dan progres pengembangan project we
 
 Kerangka statis Vite + TypeScript untuk pusat informasi HMPSSI ada di folder [`website-hmpssi`](./website-hmpssi/). Belum ada backend/database; lihat README di dalam folder tersebut untuk setup lokal.
 
+Website live: [hmpssiuap.vercel.app](https://hmpssiuap.vercel.app/).
+
 ## Rencana
 
 | Periode | Project | Tujuan |

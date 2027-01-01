@@ -13,6 +13,10 @@ src/
 
 Website belum memakai backend atau database; konten saat ini berupa placeholder.
 
+## Website live
+
+Lihat hasil website di [hmpssiuap.vercel.app](https://hmpssiuap.vercel.app/).
+
 ## Menjalankan lokal
 
 Butuh Node.js 20.19+ atau 22.12+.
