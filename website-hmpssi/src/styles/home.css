@@ -8,7 +8,7 @@
 .nums b{color:var(--accent-light)}
 .stat{text-align:center}
 .stat b{color:var(--olive)}
-.bulletin-carousel{display:flex;gap:1.25rem;overflow-x:auto;overflow-y:hidden;padding:.1rem .1rem 1rem;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.bulletin-carousel{display:flex;gap:1.25rem;overflow-x:auto;overflow-y:hidden;padding:.1rem .1rem 1rem;scroll-snap-type:x mandatory;scroll-behavior:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .bulletin-card{flex:0 0 32%;min-width:280px;scroll-snap-align:start}
 .bulletin-carousel:focus-visible{outline-offset:4px;border-radius:12px}
 .bulletin-carousel::-webkit-scrollbar{height:8px}

@@ -52,6 +52,57 @@ function CountUp({ value }: { value: number }) {
 }
 
 export function HomePage() {
+    const bulletinCarouselRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const carousel = bulletinCarouselRef.current;
+        if (!carousel) return;
+
+        let startX = 0;
+        let startY = 0;
+        let lastX = 0;
+        let gestureAxis: 'horizontal' | 'vertical' | null = null;
+
+        const handleTouchStart = (event: TouchEvent) => {
+            const touch = event.touches[0];
+            startX = lastX = touch.clientX;
+            startY = touch.clientY;
+            gestureAxis = null;
+        };
+
+        const handleTouchMove = (event: TouchEvent) => {
+            const touch = event.touches[0];
+            if (!gestureAxis) {
+                const deltaX = touch.clientX - startX;
+                const deltaY = touch.clientY - startY;
+                if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 8) return;
+                gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+            }
+
+            if (gestureAxis === 'horizontal') {
+                carousel.scrollLeft -= touch.clientX - lastX;
+                lastX = touch.clientX;
+                event.preventDefault();
+            }
+        };
+
+        const resetGesture = () => {
+            gestureAxis = null;
+        };
+
+        carousel.addEventListener('touchstart', handleTouchStart, { passive: true });
+        carousel.addEventListener('touchmove', handleTouchMove, { passive: false });
+        carousel.addEventListener('touchend', resetGesture);
+        carousel.addEventListener('touchcancel', resetGesture);
+
+        return () => {
+            carousel.removeEventListener('touchstart', handleTouchStart);
+            carousel.removeEventListener('touchmove', handleTouchMove);
+            carousel.removeEventListener('touchend', resetGesture);
+            carousel.removeEventListener('touchcancel', resetGesture);
+        };
+    }, []);
+
     return (
         <main className="wrap">
             <section className="hero">
@@ -99,7 +150,7 @@ export function HomePage() {
             </section>
             <section>
                 <h2 className="title">Buletin Terbaru</h2>
-                <div className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
+                <div ref={bulletinCarouselRef} className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
                     <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Pengumuman</span> <span className="badge alt">PSDM</span></p><small>10 Des 2026</small><h3>Pendaftaran anggota baru dibuka</h3><p>Mahasiswa angkatan baru dapat mendaftar.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
                     <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Kegiatan</span> <span className="badge alt">Akademik</span></p><small>28 Nov 2026</small><h3>Kelas web dasar bersama 40 peserta</h3><p>Peserta belajar HTML dan CSS dari nol.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
                     <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Artikel</span> <span className="badge alt">Kominfo</span></p><small>15 Nov 2026</small><h3>Merawat portofolio sejak semester awal</h3><p>Mulailah dari proyek kecil yang selesai.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
