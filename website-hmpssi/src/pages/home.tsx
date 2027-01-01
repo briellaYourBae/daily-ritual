@@ -65,137 +65,53 @@ function CountUp({ value }: { value: number }) {
 }
 
 export function HomePage() {
-    const bulletinCarouselRef = useRef<HTMLDivElement>(null);
+    const bulletinSectionRef = useRef<HTMLElement>(null);
+    const bulletinPinRef = useRef<HTMLDivElement>(null);
+    const bulletinTrackRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const carousel = bulletinCarouselRef.current;
-        if (!carousel) return;
+        const section = bulletinSectionRef.current;
+        const pin = bulletinPinRef.current;
+        const track = bulletinTrackRef.current;
+        if (!section || !pin || !track) return;
 
-        let startX = 0;
-        let startY = 0;
-        let lastX = 0;
-        let gestureAxis: 'horizontal' | 'vertical' | null = null;
-        let pointerStartX = 0;
-        let pointerStartScrollLeft = 0;
-        let isPointerDragging = false;
-        let didPointerDrag = false;
-        let suppressClick = false;
-        let restoreSnapTimeout: number | undefined;
+        let travel = 0;
+        let sectionTop = 0;
+        let frame = 0;
 
-        const handlePointerDown = (event: PointerEvent) => {
-            if (event.pointerType !== 'mouse' || event.button !== 0) return;
-            pointerStartX = event.clientX;
-            pointerStartScrollLeft = carousel.scrollLeft;
-            isPointerDragging = true;
-            didPointerDrag = false;
+        const updatePosition = () => {
+            frame = 0;
+            const progress = travel > 0
+                ? Math.min(1, Math.max(0, (window.scrollY - sectionTop) / travel))
+                : 0;
+            track.style.transform = `translate3d(${-travel * progress}px, 0, 0)`;
         };
 
-        const handlePointerMove = (event: PointerEvent) => {
-            if (!isPointerDragging) return;
-            const deltaX = pointerStartX - event.clientX;
-            if (!didPointerDrag && Math.abs(deltaX) > 6) {
-                didPointerDrag = true;
-                carousel.classList.add('is-dragging');
-                carousel.setPointerCapture(event.pointerId);
-            }
-            if (didPointerDrag) {
-                carousel.scrollLeft = pointerStartScrollLeft + deltaX;
-                event.preventDefault();
-            }
+        const queuePositionUpdate = () => {
+            if (!frame) frame = window.requestAnimationFrame(updatePosition);
         };
 
-        const handlePointerUp = () => {
-            const wasDragged = isPointerDragging && didPointerDrag;
-            isPointerDragging = false;
-            didPointerDrag = false;
-            if (!wasDragged) return;
-            suppressClick = true;
-            window.setTimeout(() => {
-                suppressClick = false;
-            }, 0);
-            window.clearTimeout(restoreSnapTimeout);
-            restoreSnapTimeout = window.setTimeout(() => {
-                carousel.classList.remove('is-dragging');
-            }, 100);
+        const measure = () => {
+            travel = Math.max(0, track.scrollWidth - pin.clientWidth);
+            section.style.height = `${pin.clientHeight + travel}px`;
+            sectionTop = section.getBoundingClientRect().top + window.scrollY;
+            updatePosition();
         };
 
-        const preventClickAfterDrag = (event: MouseEvent) => {
-            if (!suppressClick) return;
-            event.preventDefault();
-            event.stopPropagation();
-        };
-
-        const handleTouchStart = (event: TouchEvent) => {
-            window.clearTimeout(restoreSnapTimeout);
-            const touch = event.touches[0];
-            startX = lastX = touch.clientX;
-            startY = touch.clientY;
-            gestureAxis = null;
-        };
-
-        const handleTouchMove = (event: TouchEvent) => {
-            const touch = event.touches[0];
-            if (!gestureAxis) {
-                const deltaX = touch.clientX - startX;
-                const deltaY = touch.clientY - startY;
-                if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 8) return;
-                gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
-                if (gestureAxis === 'horizontal') carousel.classList.add('is-dragging');
-            }
-
-            if (gestureAxis === 'horizontal') {
-                carousel.scrollLeft -= touch.clientX - lastX;
-                lastX = touch.clientX;
-                event.preventDefault();
-            }
-        };
-
-        const resetGesture = () => {
-            if (gestureAxis === 'horizontal') {
-                restoreSnapTimeout = window.setTimeout(() => {
-                    carousel.classList.remove('is-dragging');
-                }, 100);
-            }
-            gestureAxis = null;
-        };
-
-        carousel.addEventListener('pointerdown', handlePointerDown);
-        carousel.addEventListener('pointermove', handlePointerMove);
-        carousel.addEventListener('pointerup', handlePointerUp);
-        carousel.addEventListener('pointercancel', handlePointerUp);
-        carousel.addEventListener('click', preventClickAfterDrag, true);
-        carousel.addEventListener('touchstart', handleTouchStart, { passive: true });
-        carousel.addEventListener('touchmove', handleTouchMove, { passive: false });
-        carousel.addEventListener('touchend', resetGesture);
-        carousel.addEventListener('touchcancel', resetGesture);
+        window.addEventListener('scroll', queuePositionUpdate, { passive: true });
+        window.addEventListener('resize', measure);
+        const resizeObserver = new ResizeObserver(measure);
+        resizeObserver.observe(pin);
+        resizeObserver.observe(track);
+        measure();
 
         return () => {
-            carousel.removeEventListener('pointerdown', handlePointerDown);
-            carousel.removeEventListener('pointermove', handlePointerMove);
-            carousel.removeEventListener('pointerup', handlePointerUp);
-            carousel.removeEventListener('pointercancel', handlePointerUp);
-            carousel.removeEventListener('click', preventClickAfterDrag, true);
-            carousel.removeEventListener('touchstart', handleTouchStart);
-            carousel.removeEventListener('touchmove', handleTouchMove);
-            carousel.removeEventListener('touchend', resetGesture);
-            carousel.removeEventListener('touchcancel', resetGesture);
-            window.clearTimeout(restoreSnapTimeout);
+            window.removeEventListener('scroll', queuePositionUpdate);
+            window.removeEventListener('resize', measure);
+            resizeObserver.disconnect();
+            if (frame) window.cancelAnimationFrame(frame);
         };
     }, []);
-
-    const scrollBulletins = (direction: -1 | 1) => {
-        const carousel = bulletinCarouselRef.current;
-        if (!carousel) return;
-        const card = carousel.querySelector<HTMLElement>('.bulletin-card');
-        const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
-        const distance = (card?.getBoundingClientRect().width ?? carousel.clientWidth) + gap;
-        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-        carousel.classList.add('is-dragging');
-        carousel.scrollLeft = Math.min(maxScroll, Math.max(0, carousel.scrollLeft + direction * distance));
-        window.setTimeout(() => {
-            carousel.classList.remove('is-dragging');
-        }, 120);
-    };
 
     return (
         <main className="wrap">
@@ -242,25 +158,24 @@ export function HomePage() {
                     <article className="card"><h3>Humas</h3><p>Menjalin relasi dengan alumni, kampus, dan mitra.</p><a href="#/organization-structure">Lihat pengurus</a> | <a href="#/work-plan">Lihat program</a></article>
                 </div>
             </section>
-            <section>
-                <div className="bulletin-heading">
-                    <h2 className="title">Buletin Terbaru</h2>
-                    <div className="bulletin-controls" aria-label="Kontrol buletin">
-                        <button type="button" aria-label="Buletin sebelumnya" aria-controls="latest-bulletins" onClick={() => scrollBulletins(-1)}>‹</button>
-                        <button type="button" aria-label="Buletin berikutnya" aria-controls="latest-bulletins" onClick={() => scrollBulletins(1)}>›</button>
+            <section className="bulletin-section" ref={bulletinSectionRef} aria-labelledby="latest-bulletins-heading">
+                <div className="bulletin-pin" ref={bulletinPinRef}>
+                    <div className="bulletin-heading">
+                        <h2 className="title" id="latest-bulletins-heading">Buletin Terbaru</h2>
+                        <span className="bulletin-scroll-hint">Scroll halaman untuk melihat buletin lainnya</span>
                     </div>
-                </div>
-                <div id="latest-bulletins" ref={bulletinCarouselRef} className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
-                    {latestBulletins.map((bulletin) => (
-                        <article className="card bulletin-card" key={bulletin.title}>
-                            <div className="photo" />
-                            <p><span className="badge">{bulletin.category}</span> <span className="badge alt">{bulletin.division}</span></p>
-                            <small>{bulletin.date}</small>
-                            <h3>{bulletin.title}</h3>
-                            <p>{bulletin.summary}</p>
-                            <a className="btn" href="#/bulletin">Baca Selengkapnya</a>
-                        </article>
-                    ))}
+                    <div id="latest-bulletins" ref={bulletinTrackRef} className="bulletin-track" aria-label="Buletin terbaru">
+                        {latestBulletins.map((bulletin) => (
+                            <article className="card bulletin-card" key={bulletin.title}>
+                                <div className="photo" />
+                                <p><span className="badge">{bulletin.category}</span> <span className="badge alt">{bulletin.division}</span></p>
+                                <small>{bulletin.date}</small>
+                                <h3>{bulletin.title}</h3>
+                                <p>{bulletin.summary}</p>
+                                <a className="btn" href="#/bulletin">Baca Selengkapnya</a>
+                            </article>
+                        ))}
+                    </div>
                 </div>
             </section>
         </main>
