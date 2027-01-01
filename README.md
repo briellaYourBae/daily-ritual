@@ -19,6 +19,10 @@ Kerangka statis Vite + TypeScript untuk pusat informasi HMPSSI ada di folder [`w
 
 Website live: [hmpssiuap.vercel.app](https://hmpssiuap.vercel.app/).
 
+Tautan untuk project lainnya akan ditambahkan menyusul.
+
+> **Catatan:** Semua project di repository ini masih dalam proses pengembangan jangka panjang dan dikerjakan secara bertahap. Repository ini juga menjadi catatan perjalanan kontribusi GitHub 2027, dengan tujuan menjaga kalender kontribusi tetap hijau sepanjang tahun.
+
 ## Rencana
 
 | Periode | Project | Tujuan |
