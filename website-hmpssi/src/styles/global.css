@@ -21,14 +21,14 @@ section{padding:2.5rem 0;scroll-margin-top:70px}
 .badge.alt{background:var(--teal);color:#fff}
 .photo{display:grid;place-items:center;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff;margin-bottom:.8rem}
 .detail-modal{margin:auto;width:min(560px,92vw);border:0;border-radius:14px;padding:1.5rem;border-top:6px solid var(--accent)}
-header{position:sticky;top:0;z-index:5;display:flex;gap:.8rem;align-items:center;padding:.7rem 1.25rem;background:var(--card);border-bottom:1px solid var(--border)}
+header{position:sticky;top:.75rem;z-index:5;width:calc(100% - 1.5rem);max-width:1060px;margin:.75rem auto 0;display:flex;gap:.8rem;align-items:center;padding:.65rem 1rem;background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:999px;box-shadow:0 8px 24px rgba(27,67,30,.12);backdrop-filter:blur(12px)}
 .logo{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--accent-light);display:grid;place-items:center;font-weight:700}
 .icon{background:none;border:0;color:inherit;font-size:1.5rem;cursor:pointer}
 #sidebar{margin:0;height:100%;max-height:100%;width:min(300px,85vw);border:0;padding:1.25rem;background:var(--card);color:var(--text)}
 #sidebar[open]{animation:slide .25s ease-out}
 @keyframes slide{from{transform:translateX(-100%)}}
 dialog::backdrop{background:#000a}
-#sidebar nav a{display:block;padding:.65rem .8rem;border-radius:8px;text-decoration:none;color:var(--text)}
+#sidebar nav a{display:block;padding:.65rem .8rem;border-radius:999px;text-decoration:none;color:var(--text)}
 #sidebar nav a.active{background:var(--primary);color:#fff}
 #sidebar footer{background:none;color:var(--muted);padding:1.5rem 0 0}
 footer{background:var(--primary-dark);color:#fff;padding:2rem 1.25rem}
