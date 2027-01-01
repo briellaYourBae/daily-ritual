@@ -9,7 +9,7 @@ export type PageId =
     | 'feedback';
 
 interface SiteShellProps {
-    currentPage: PageId;
+    currentPage: PageId | null;
     children: ReactNode;
 }
 
