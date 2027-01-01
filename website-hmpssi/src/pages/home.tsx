@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import '../styles/home.css';
 
+const latestBulletins = [
+    { category: 'Pengumuman', division: 'PSDM', date: '10 Des 2026', title: 'Pendaftaran anggota baru dibuka', summary: 'Mahasiswa angkatan baru dapat mendaftar.' },
+    { category: 'Kegiatan', division: 'Akademik', date: '28 Nov 2026', title: 'Kelas web dasar bersama 40 peserta', summary: 'Peserta belajar HTML dan CSS dari nol.' },
+    { category: 'Artikel', division: 'Kominfo', date: '15 Nov 2026', title: 'Merawat portofolio sejak semester awal', summary: 'Mulailah dari proyek kecil yang selesai.' },
+    { category: 'Kegiatan', division: 'Humas', date: '8 Nov 2026', title: 'Diskusi santai bersama alumni', summary: 'Alumni berbagi pengalaman kuliah dan karier.' },
+    { category: 'Pengumuman', division: 'Akademik', date: '2 Nov 2026', title: 'Jadwal kelas belajar bulan November', summary: 'Simak jadwal belajar dan topik minggu ini.' },
+    { category: 'Artikel', division: 'PSDM', date: '25 Okt 2026', title: 'Tips mengatur waktu kuliah dan organisasi', summary: 'Bangun rutinitas yang seimbang dan realistis.' },
+    { category: 'Kegiatan', division: 'Kominfo', date: '18 Okt 2026', title: 'Lokakarya desain konten digital', summary: 'Belajar dasar visual untuk publikasi digital.' },
+    { category: 'Pengumuman', division: 'Humas', date: '12 Okt 2026', title: 'Kolaborasi kegiatan bersama komunitas kampus', summary: 'Himpunan membuka ruang kolaborasi antarkomunitas.' },
+    { category: 'Kegiatan', division: 'PSDM', date: '5 Okt 2026', title: 'Malam keakraban anggota baru', summary: 'Berkenalan dan membangun kebersamaan antaranggota.' },
+    { category: 'Artikel', division: 'Akademik', date: '28 Sep 2026', title: 'Mulai belajar pemrograman dari proyek kecil', summary: 'Pilih ide sederhana dan kembangkan secara bertahap.' },
+];
+
 function CountUp({ value }: { value: number }) {
     const [count, setCount] = useState(0);
     const numberRef = useRef<HTMLSpanElement>(null);
@@ -151,9 +164,16 @@ export function HomePage() {
             <section>
                 <h2 className="title">Buletin Terbaru</h2>
                 <div ref={bulletinCarouselRef} className="bulletin-carousel" aria-label="Buletin terbaru" tabIndex={0}>
-                    <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Pengumuman</span> <span className="badge alt">PSDM</span></p><small>10 Des 2026</small><h3>Pendaftaran anggota baru dibuka</h3><p>Mahasiswa angkatan baru dapat mendaftar.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
-                    <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Kegiatan</span> <span className="badge alt">Akademik</span></p><small>28 Nov 2026</small><h3>Kelas web dasar bersama 40 peserta</h3><p>Peserta belajar HTML dan CSS dari nol.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
-                    <article className="card bulletin-card"><div className="photo" /><p><span className="badge">Artikel</span> <span className="badge alt">Kominfo</span></p><small>15 Nov 2026</small><h3>Merawat portofolio sejak semester awal</h3><p>Mulailah dari proyek kecil yang selesai.</p><a className="btn" href="#/bulletin">Baca Selengkapnya</a></article>
+                    {latestBulletins.map((bulletin) => (
+                        <article className="card bulletin-card" key={bulletin.title}>
+                            <div className="photo" />
+                            <p><span className="badge">{bulletin.category}</span> <span className="badge alt">{bulletin.division}</span></p>
+                            <small>{bulletin.date}</small>
+                            <h3>{bulletin.title}</h3>
+                            <p>{bulletin.summary}</p>
+                            <a className="btn" href="#/bulletin">Baca Selengkapnya</a>
+                        </article>
+                    ))}
                 </div>
             </section>
         </main>
