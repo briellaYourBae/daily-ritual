@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 export type PageId =
     | 'home'
@@ -30,13 +30,36 @@ const navigationItems: { id: PageId; label: string }[] = [
     { id: 'feedback', label: 'Masukan dan Saran' },
 ];
 
+const mobileNavigationItems: { id: PageId; label: string; icon: string }[] = [
+    { id: 'home', label: 'Beranda', icon: '⌂' },
+    { id: 'organization-structure', label: 'Struktur', icon: '◫' },
+    { id: 'work-plan', label: 'Rencana', icon: '▤' },
+    { id: 'achievements', label: 'Capaian', icon: '◇' },
+    { id: 'bulletin', label: 'Buletin', icon: '▣' },
+    { id: 'feedback', label: 'Masukan', icon: '✉' },
+];
+
 export function SiteShell({ currentPage, children }: SiteShellProps) {
-    const sidebarRef = useRef<HTMLDialogElement>(null);
+    const [isNavbarCollapsed, setIsNavbarCollapsed] = useState(false);
+
+    useEffect(() => {
+        const updateNavbar = () => {
+            setIsNavbarCollapsed(window.innerWidth > 980 && window.scrollY > 80);
+        };
+
+        updateNavbar();
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+        window.addEventListener('resize', updateNavbar);
+
+        return () => {
+            window.removeEventListener('scroll', updateNavbar);
+            window.removeEventListener('resize', updateNavbar);
+        };
+    }, []);
 
     return (
         <>
-            <header>
-                <button className="icon mobile-menu" type="button" aria-label="Buka menu" onClick={() => sidebarRef.current?.showModal()}>☰</button>
+            <header className={isNavbarCollapsed ? 'navbar-collapsed' : undefined}>
                 <a className="header-brand" href="#/home" aria-label="Kembali ke Beranda">
                     <span className="logo">SI</span>
                     <strong>{organization.name}</strong>
@@ -54,37 +77,19 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
                     ))}
                 </nav>
             </header>
-            <dialog
-                id="sidebar"
-                ref={sidebarRef}
-                aria-label="Menu"
-                onClick={(event) => {
-                    if (event.target === event.currentTarget
-                        && event.clientX > event.currentTarget.getBoundingClientRect().right) {
-                        sidebarRef.current?.close();
-                    }
-                }}
-            >
-                <button className="icon" type="button" aria-label="Tutup menu" onClick={() => sidebarRef.current?.close()}>✕</button>
-                <nav>
-                    {navigationItems.map((item) => (
-                        <a
-                            key={item.id}
-                            href={`#/${item.id}`}
-                            className={item.id === currentPage ? 'active' : undefined}
-                            aria-current={item.id === currentPage ? 'page' : undefined}
-                            onClick={() => sidebarRef.current?.close()}
-                        >
-                            {item.label}
-                        </a>
-                    ))}
-                </nav>
-                <footer>
-                    <strong>{organization.name}</strong><br />
-                    {organization.email}<br />
-                    Instagram: {organization.instagram}
-                </footer>
-            </dialog>
+            <nav className="mobile-tabbar" aria-label="Navigasi utama">
+                {mobileNavigationItems.map((item) => (
+                    <a
+                        key={item.id}
+                        href={`#/${item.id}`}
+                        className={item.id === currentPage ? 'active' : undefined}
+                        aria-current={item.id === currentPage ? 'page' : undefined}
+                    >
+                        <span className="tab-icon" aria-hidden="true">{item.icon}</span>
+                        <span>{item.label}</span>
+                    </a>
+                ))}
+            </nav>
             {children}
             <footer>
                 <div className="grid">
