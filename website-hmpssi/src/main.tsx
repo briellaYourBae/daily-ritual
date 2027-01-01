@@ -1,5 +1,7 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import './styles/global.css';
 import { SiteShell, type PageId } from './components/site-shell';
 import { AchievementsPage } from './pages/achievements';
@@ -76,15 +78,28 @@ function updateMeta(selector: string, content: string): void {
 
 function App() {
     const [currentPage, setCurrentPage] = useState(getCurrentPage);
+    const lenisRef = useRef<Lenis | null>(null);
     const isNotFound = currentPage === 'not-found';
     const Page = isNotFound ? NotFoundPage : pages[currentPage].component;
     const metadata = isNotFound ? notFoundMetadata : pages[currentPage];
 
     useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const lenis = new Lenis({ autoRaf: true, duration: 1 });
+        lenisRef.current = lenis;
+        return () => {
+            lenis.destroy();
+            lenisRef.current = null;
+        };
+    }, []);
+
+    useEffect(() => {
         const handleHashChange = (): void => {
             setCurrentPage(getCurrentPage());
             if (window.location.hash.startsWith('#/')) {
-                window.scrollTo(0, 0);
+                if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+                else window.scrollTo(0, 0);
             }
         };
 

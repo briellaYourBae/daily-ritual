@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { animate } from 'motion/mini';
 
 export type PageId =
     | 'home'
@@ -41,6 +42,7 @@ const mobileNavigationItems: { id: PageId; label: string; icon: string }[] = [
 
 export function SiteShell({ currentPage, children }: SiteShellProps) {
     const [isNavbarCollapsed, setIsNavbarCollapsed] = useState(false);
+    const pageRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const updateNavbar = () => {
@@ -56,6 +58,13 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
             window.removeEventListener('resize', updateNavbar);
         };
     }, []);
+
+    useEffect(() => {
+        const page = pageRef.current;
+        if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const animation = animate(page, { opacity: [0, 1] }, { duration: 0.22, ease: 'easeOut' });
+        return () => animation.stop();
+    }, [currentPage]);
 
     return (
         <>
@@ -90,7 +99,7 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
                     </a>
                 ))}
             </nav>
-            {children}
+            <div key={currentPage ?? 'not-found'} ref={pageRef}>{children}</div>
             <footer>
                 <div className="grid">
                     <div>
