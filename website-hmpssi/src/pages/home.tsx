@@ -115,10 +115,6 @@ export function HomePage() {
 
     return (
         <main className="wrap home-wrap">
-            <aside className="development-notice" aria-label="Informasi pengembangan">
-                <strong>Dalam proses pengembangan</strong>
-                <span>Konten saat ini masih berupa data dummy dan dapat berubah.</span>
-            </aside>
             <section className="hero">
                 <div className="hero-copy">
                     <span className="hero-kicker"><span /> HMPS Sistem Informasi <span className="hero-period">Periode 2026/2027</span></span>
@@ -138,6 +134,10 @@ export function HomePage() {
                     <strong>Bergerak bersama</strong>
                 </div>
             </section>
+            <aside className="development-notice" aria-label="Informasi pengembangan">
+                <strong>Dalam proses pengembangan</strong>
+                <span>Konten saat ini masih berupa data dummy dan dapat berubah.</span>
+            </aside>
             <section id="tentang">
                 <h2 className="title">Tentang Organisasi</h2>
                 <h3>HMPS Sistem Informasi</h3>

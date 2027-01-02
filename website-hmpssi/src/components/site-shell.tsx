@@ -68,7 +68,10 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
 
     return (
         <>
-            <header className={isNavbarCollapsed ? 'navbar-collapsed' : undefined}>
+            <header className={[
+                currentPage === 'home' ? 'home-header' : '',
+                isNavbarCollapsed ? 'navbar-collapsed' : '',
+            ].filter(Boolean).join(' ') || undefined}>
                 <a className="header-brand" href="#/home" aria-label="Kembali ke Beranda">
                     <span className="logo">SI</span>
                     <strong>{organization.name}</strong>
@@ -86,7 +89,7 @@ export function SiteShell({ currentPage, children }: SiteShellProps) {
                     ))}
                 </nav>
             </header>
-            <nav className="mobile-tabbar" aria-label="Navigasi utama">
+            <nav className={`mobile-tabbar${currentPage === 'home' ? ' home-mobile-tabbar' : ''}`} aria-label="Navigasi utama">
                 {mobileNavigationItems.map((item) => (
                     <a
                         key={item.id}
