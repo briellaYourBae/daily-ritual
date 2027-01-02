@@ -114,7 +114,7 @@ export function HomePage() {
     }, []);
 
     return (
-        <main className="wrap">
+        <main className="wrap home-wrap">
             <aside className="development-notice" aria-label="Informasi pengembangan">
                 <strong>Dalam proses pengembangan</strong>
                 <span>Konten saat ini masih berupa data dummy dan dapat berubah.</span>
@@ -130,26 +130,13 @@ export function HomePage() {
                     </div>
                     <div className="hero-proof">
                         <span className="hero-proof-mark" aria-hidden="true">SI</span>
-                        <span><strong>Belajar bersama.</strong><br />Berkarya untuk sekitar.</span>
+                        <span><strong>48 anggota.</strong><br />4 divisi, satu tujuan.</span>
                     </div>
                 </div>
-                <aside className="card dash">
-                    <div className="dash-heading">
-                        <div><span className="dash-overline">KOMUNITAS KITA</span><h2>Ruang untuk bertumbuh</h2></div>
-                        <span className="dash-status"><i />Aktif</span>
-                    </div>
-                    <div className="hero-art" aria-hidden="true">
-                        <span className="hero-orbit hero-orbit-one" />
-                        <span className="hero-orbit hero-orbit-two" />
-                        <span className="hero-spark hero-spark-one" />
-                        <span className="hero-spark hero-spark-two" />
-                        <span className="hero-monogram">SI</span>
-                        <span className="hero-art-label hero-art-label-one">Belajar</span>
-                        <span className="hero-art-label hero-art-label-two">Berkarya</span>
-                    </div>
-                    <div className="nums"><div><b><CountUp value={48} /></b>Anggota</div><div><b><CountUp value={4} /></b>Divisi</div><div><b><CountUp value={4} /></b>Proker</div></div>
-                    <div className="dash-focus"><span>Fokus kami</span><span>Teknologi</span><span>Kaderisasi</span><span>Pengabdian</span></div>
-                </aside>
+                <div className="hero-photo-label" aria-label="Foto bersama anggota HMPS Sistem Informasi">
+                    <span>KOMUNITAS KITA</span>
+                    <strong>Bergerak bersama</strong>
+                </div>
             </section>
             <section id="tentang">
                 <h2 className="title">Tentang Organisasi</h2>
